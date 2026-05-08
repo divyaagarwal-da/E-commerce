@@ -45,7 +45,7 @@ const loginUser = async (req, res) => {
         if(result){
             let token = jsontoken(user);
             res.cookie("token", token);
-            res.send("you can login");
+            res.redirect("/shop");
         }
         else res.send("Email or Password incorrect");
 
