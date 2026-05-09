@@ -1,5 +1,13 @@
 <%- include('./particles/header') %>
 
+<%  if(success.length>0){ %>
+            <div class="absolute top-10 left-1/2 -translate-x-1/2 -translate-y-1/2 p-3 rounded-md bg-blue-500">
+                <span class="inline-block mt-1 mb-1 text-white">
+                    <%= success %>
+                </span>
+            </div>
+        <% } %>
+
 <div class="w-full min-h-screen flex itemsstart p-20">
     <div class="w-[25%] h-screen font-semibold">
         <div class="flex gap-2">
@@ -37,7 +45,7 @@
                             <h3><%= product.name %></h3>
                             <h4><%= product.price %></h4>
                         </div>
-                        <a class="w-7 h-7 flex items-center justify-center rounded-full bg-white" href="">
+                        <a class="w-7 h-7 flex items-center justify-center rounded-full bg-white" href="/addtocart/<%= product.id %>">
                             <i class="ri-add-line"></i>
                         </a>
                     </div>

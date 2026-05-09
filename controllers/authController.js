@@ -8,13 +8,11 @@ const flash = require("flash");
 const registerUser = async (req, res) => {
     try{
         let {email, password, fullname} = req.body;
-        console.log(email, password, fullname);
         let ifuser = await userModel.findOne({email: email});
         if(ifuser) {
             req.flash("message" , "User already exists. Please login");
             return res.redirect("/");
         }
-        console.log(password);
         const hashedPass = await hashPass(password);
         
         console.log(hashPass);

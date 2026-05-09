@@ -7,7 +7,6 @@ module.exports = async (req, res, next) => {
         req.flash("error", "you need to login first");
         return res.redirect("/");
     }
-    console.log("token found")
 
     try {
         let decoded = jwt.verify(req.cookies.token, process.env.JWT_KEY);
@@ -15,10 +14,9 @@ module.exports = async (req, res, next) => {
             .findOne({email: decoded.email})
             .select("-password");
 
-        req.user = userDB;
+        req.user = user;
         next();
 
-        next();
     } catch(err) {
         req.flash(err.message);
         

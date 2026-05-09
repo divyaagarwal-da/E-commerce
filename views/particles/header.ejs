@@ -12,9 +12,12 @@
 
     <nav class="w-full fixed top-0 px-3 py-4 flex justify-between">
         <h1 class="text-2xl font-semibold">MY SHOP</h1>
-        <div class="flex gap-5">
-            <a href="/shop" class="text-2xl">Shop</a>
-            <a href="/cart" class="text-2xl">Cart</a>
-            <a href="/user/logout" class="text-xl text-red-500">Logout</a>
-        </div>
+        <% var loggedin = typeof loggedin !== "undefined"? loggedin : true %>
+        <% if(loggedin){ %>
+            <div class="flex gap-5">
+                <a href="/shop" class="text-xl">Shop</a>
+                <a href="/cart" class="text-xl">Cart</a>
+                <a href="/user/logout" class="text-xl text-red-500">Logout</a>
+            </div>
+        <% } %>
     </nav>
