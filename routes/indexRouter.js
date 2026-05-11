@@ -24,11 +24,20 @@ router.get("/cart", isLoggedin,  async (req, res) => {
         .populate("cart.productid");
 
     user.cart = user.cart.filter(item => item.productid != null)
+
+    const totalprice = user.cart.reduce((total, item) => {
+        return total + Number(item.productid.price) * item.quantity;
+    }, 0);
+
+    const totaldiscount = user.cart.reduce((total, item) => {
+        return total + Number(item.productid.discount) * item.quantity;
+    }, 0);
+
     const bill = user.cart.reduce((total, item) => {
         return total + (Number(item.productid.price) - Number(item.productid.discount)) * item.quantity;
     }, 20);
 
-    res.render("cart", { user, bill });
+    res.render("cart", { user, bill, totalprice, totaldiscount });
 });
 
 // Increase quantity
