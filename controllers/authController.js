@@ -56,4 +56,5 @@ const logoutUser = (req, res) => {
     res.clearCookie("token").redirect("/");
 }
 
+
 module.exports = {registerUser, loginUser, logoutUser}

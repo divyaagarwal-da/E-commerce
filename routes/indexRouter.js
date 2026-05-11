@@ -37,7 +37,9 @@ router.get("/cart", isLoggedin,  async (req, res) => {
         return total + (Number(item.productid.price) - Number(item.productid.discount)) * item.quantity;
     }, 20);
 
-    res.render("cart", { user, bill, totalprice, totaldiscount });
+    let order = req.flash("order");
+
+    res.render("cart", { user, bill, totalprice, totaldiscount, order });
 });
 
 // Increase quantity
@@ -88,5 +90,11 @@ router.get("/addtocart/:productid", isLoggedin,  async (req, res) => {
 router.get("/logout", isLoggedin, (req, res) => {
     res.render("shop");
 });
+
+router.post("/order", isLoggedin, (req, res) => {
+    req.flash("order", "Order Placed.");
+    res.redirect("/cart");
+})
+
 
 module.exports = router;

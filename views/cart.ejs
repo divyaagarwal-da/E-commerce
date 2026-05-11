@@ -1,4 +1,12 @@
 <%- include('./particles/header') %>
+
+<% if(order.length>0){ %>
+            <div class="absolute top-10 left-1/2 -translate-x-1/2 -translate-y-1/2 p-3 rounded-md bg-blue-500">
+                <span class="inline-block mt-1 mb-1 text-white">
+                    <%= order %>
+                </span>
+            </div>
+        <% } %>
         
         <div class="w-full min-h-screen flex items-start p-20 gap-10">
             
@@ -40,7 +48,7 @@
                 </div>
             
 
-            <div class="w-[40%] h-[60%] rounded-lg shadow p-5">
+            <div class="w-[40%] h-[70%] rounded-lg shadow p-5">
                     <h3 class="text-xl mt-5">Price Breakdown</h3>
                     <div class="p-7">
                         <div class="flex">
@@ -66,6 +74,9 @@
                             <h3 class="font-semibold text-xl text-green-600">₹ <%= bill %></h3>
                         </div>
                     </div>
+                    <form action="/order" method="post">
+                        <button type="submit" class="w-[70%] mt-2 p-2 bg-yellow-500 text-white text-xl rounded-lg" >Place Order</button>
+                    </form>
                     
             </div>
             
