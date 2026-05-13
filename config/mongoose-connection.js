@@ -1,9 +1,8 @@
 const mongoose = require("mongoose");
 const dbgr = require("debug")("development:mongoose");
-const config = require("config");
 
 mongoose
-.connect(`${config.get("MONGODB_URI")}/myshop`)
+.connect(process.env.MONGODB_URI)
 .then(() => {
     dbgr("Connected to MongoDB");
 })
